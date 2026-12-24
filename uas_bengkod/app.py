@@ -1,4 +1,6 @@
 import joblib
+from pathlib import Path
+
 import pandas as pd
 import streamlit as st
 
@@ -9,7 +11,7 @@ st.set_page_config(page_title="Prediksi Pindah Kerja", page_icon="💼", layout=
 
 @st.cache_resource
 def muat():
-    return joblib.load("model_terbaik.joblib")
+    return joblib.load(Path(__file__).parent / "model_terbaik.joblib")
 
 
 art = muat()
